@@ -212,7 +212,7 @@ export default function LoginPage() {
               <span className="text-2xl font-bold text-orange-600">C</span>
             </div>
             <h1 className="text-4xl font-bold bg-gradient-to-r from-orange-600 to-emerald-600 bg-clip-text text-transparent mb-2">Welcome Back</h1>
-            <p className="text-gray-600">Sign in to your Calapan City account</p>
+            <p className="text-gray-600">Sign in to your Pamploma Tres City account</p>
           </motion.div>
 
           <div className="space-y-5">

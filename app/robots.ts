@@ -24,8 +24,8 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: [
-      'https://calapan-city.vercel.app/sitemap.xml',
-      'https://calapan-city.vercel.app/sitemap-0.xml',
+      'https://Pamploma Tres-city.vercel.app/sitemap.xml',
+      'https://Pamploma Tres-city.vercel.app/sitemap-0.xml',
     ],
   }
 }

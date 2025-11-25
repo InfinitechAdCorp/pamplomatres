@@ -45,9 +45,9 @@ export default function MapPage() {
   const locations: Location[] = [
     {
       id: "1",
-      name: "Calapan City Hospital",
+      name: "Pamploma Tres City Hospital",
       category: "hospital",
-      address: "J.P. Rizal St, Calapan City",
+      address: "J.P. Rizal St, Pamploma Tres City",
       phone: "(043) 288-8888",
       lat: 13.4119,
       lng: 121.1803,
@@ -55,9 +55,9 @@ export default function MapPage() {
     },
     {
       id: "2",
-      name: "Calapan City Police Station",
+      name: "Pamploma Tres City Police Station",
       category: "police",
-      address: "Guinobatan, Calapan City",
+      address: "Guinobatan, Pamploma Tres City",
       phone: "(043) 288-6666",
       lat: 13.4125,
       lng: 121.1795,
@@ -65,9 +65,9 @@ export default function MapPage() {
     },
     {
       id: "3",
-      name: "Calapan Fire Station",
+      name: "Pamploma Tres Fire Station",
       category: "fire",
-      address: "Guinobatan, Calapan City",
+      address: "Guinobatan, Pamploma Tres City",
       phone: "(043) 288-7777",
       lat: 13.413,
       lng: 121.181,
@@ -75,9 +75,9 @@ export default function MapPage() {
     },
     {
       id: "4",
-      name: "Calapan City Hall",
+      name: "Pamploma Tres City Hall",
       category: "government",
-      address: "Guinobatan, Calapan City",
+      address: "Guinobatan, Pamploma Tres City",
       phone: "(043) 288-5555",
       lat: 13.4115,
       lng: 121.18,
@@ -87,7 +87,7 @@ export default function MapPage() {
       id: "5",
       name: "Oriental Mindoro National Highschool",
       category: "school",
-      address: "Camilmil, Calapan City",
+      address: "Camilmil, Pamploma Tres City",
       phone: "(043) 288-4444",
       lat: 13.41,
       lng: 121.182,
@@ -95,9 +95,9 @@ export default function MapPage() {
     },
     {
       id: "6",
-      name: "Calapan City Public Market",
+      name: "Pamploma Tres City Public Market",
       category: "landmark",
-      address: "San Vicente Central, Calapan City",
+      address: "San Vicente Central, Pamploma Tres City",
       lat: 13.412,
       lng: 121.179,
       icon: "landmark",
@@ -203,7 +203,7 @@ export default function MapPage() {
       {/* Default Map Embed */}
       <div className="relative h-64 border-b border-gray-200">
         <iframe
-          src="https://www.google.com/maps?q=Calapan+City+Hall,+Calapan+City,+Oriental+Mindoro&z=15&output=embed"
+          src="https://www.google.com/maps?q=Pamploma Tres+City+Hall,+Pamploma Tres+City,+Oriental+Mindoro&z=15&output=embed"
           width="100%"
           height="100%"
           style={{ border: 0 }}

@@ -105,7 +105,7 @@ export default function ServiceWorkerProvider() {
               <Download className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-bold text-lg">Install Calapan City App</h3>
+              <h3 className="font-bold text-lg">Install Pamploma Tres City App</h3>
               <p className="text-sm text-orange-50">
                 Get quick access to city services
               </p>

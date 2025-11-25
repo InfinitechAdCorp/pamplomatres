@@ -15,8 +15,9 @@ import {
   ScrollText,
   Heart,
   UserCheck,
-  Siren,
-  Flame,
+  ShieldCheck,
+  Home,
+  HandHelping,
   MapPin,
 } from "lucide-react";
 import { authClient } from "@/lib/auth";
@@ -68,25 +69,36 @@ export default function AdminSidebar() {
   const navigationItems = [
     { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard/admin" },
     { icon: Newspaper, label: "News", path: "/dashboard/admin/news" },
-       { icon: Newspaper, label: "Announcements", path: "/dashboard/admin/announcements" },
+    { icon: Newspaper, label: "Announcements", path: "/dashboard/admin/announcements" },
     { icon: Mail, label: "Contact Messages", path: "/dashboard/admin/contact" },
   ];
+
+  // ------------------------
+  // FIXED CATEGORIZATION
+  // ------------------------
 
   const governmentServices = [
     { icon: FileText, label: "Business Permit", path: "/dashboard/admin/business-permit" },
     { icon: Building, label: "Building Permit", path: "/dashboard/admin/building-permit" },
-    { icon: ScrollText, label: "Cedula", path: "/dashboard/admin/cedula" },
     { icon: Heart, label: "Marriage License", path: "/dashboard/admin/marriage-license" },
+  ];
+
+  const civilRegistry = [
+    { icon: ScrollText, label: "Cedula", path: "/dashboard/admin/cedula" },
+    { icon: MapPin, label: "Residency Certificate", path: "/dashboard/admin/residency-certificate" },
+    { icon: Home, label: "Indigency Certificate", path: "/dashboard/admin/indigency-certificate" },
+    { icon: HandHelping, label: "Good Moral Certificate", path: "/dashboard/admin/good-moral-certificate" },
   ];
 
   const healthServices = [
     { icon: UserCheck, label: "Health Certificate", path: "/dashboard/admin/health-certificate" },
     { icon: Heart, label: "Medical Assistance", path: "/dashboard/admin/medical-assistance" },
-      { icon: Ambulance, label: "Ambulance Request", path: "/dashboard/admin/ambulance-request" },
+    { icon: Ambulance, label: "Ambulance Request", path: "/dashboard/admin/ambulance-request" },
   ];
 
   const publicSafety = [
-    { icon: MapPin, label: "Barangay Clearance", path: "/dashboard/admin/barangay-clearance" },
+    { icon: FileText, label: "Barangay Clearance", path: "/dashboard/admin/barangay-clearance" },
+    { icon: ShieldCheck, label: "Barangay Blotter", path: "/dashboard/admin/barangay-blotter" },
   ];
 
   return (
@@ -99,7 +111,7 @@ export default function AdminSidebar() {
             <Shield className="text-slate-800" size={20} />
           </div>
           <div>
-            <h1 className="font-bold text-base">Calapan City</h1>
+            <h1 className="font-bold text-base">Pamploma Tres City</h1>
             <p className="text-xs text-slate-200">Admin Panel</p>
           </div>
         </div>
@@ -127,6 +139,27 @@ export default function AdminSidebar() {
           <div className="pt-3 mt-2 border-t border-white/20">
             <h3 className="text-xs font-semibold text-white/70 px-3 mb-1">GOVERNMENT SERVICES</h3>
             {governmentServices.map((item, index) => {
+              const active = isActive(item.path);
+
+              return (
+                <button
+                  key={index}
+                  onClick={() => router.push(item.path)}
+                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors text-sm
+                    ${active ? "bg-white/20 font-semibold shadow-lg" : "hover:bg-white/10"}
+                  `}
+                >
+                  <item.icon size={16} />
+                  <span className="font-medium">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Civil Registry Services Section */}
+          <div className="pt-3 mt-2 border-t border-white/20">
+            <h3 className="text-xs font-semibold text-white/70 px-3 mb-1">CIVIL REGISTRY SERVICES</h3>
+            {civilRegistry.map((item, index) => {
               const active = isActive(item.path);
 
               return (

@@ -5,7 +5,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowRight, Users, Zap, Clock, X } from "lucide-react"
+import { ArrowRight, Users, Zap, Clock, X, Calendar, User, FileText, Building, Heart, TrendingUp } from "lucide-react"
 
 interface NewsArticle {
   id: number
@@ -32,8 +32,6 @@ export default function Home() {
     const fetchNews = async () => {
       try {
         setLoading(true)
-        
-        // Changed from /api/news to /api/news/published
         const response = await fetch("/api/news/published?per_page=3")
         
         if (!response.ok) {
@@ -41,25 +39,17 @@ export default function Home() {
         }
         
         const result = await response.json()
-        console.log('[Home] Full API Response:', result)
         
         if (result.success) {
-          // Handle Laravel pagination structure properly
           let newsData: NewsArticle[] = []
           
           if (result.data && typeof result.data === 'object') {
-            // If data has a 'data' property (paginated response)
             if (Array.isArray(result.data.data)) {
               newsData = result.data.data
-            }
-            // If data is directly an array
-            else if (Array.isArray(result.data)) {
+            } else if (Array.isArray(result.data)) {
               newsData = result.data
             }
           }
-          
-          console.log('[Home] Processed news data:', newsData)
-          console.log('[Home] Number of articles:', newsData.length)
           
           setNews(newsData)
         } else {
@@ -75,7 +65,6 @@ export default function Home() {
     fetchNews()
   }, [])
 
-  // Close modal when pressing Escape
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedArticle(null)
@@ -84,7 +73,6 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleEscape)
   }, [])
 
-  // Prevent body scroll when modal is open
   useEffect(() => {
     if (selectedArticle) {
       document.body.style.overflow = 'hidden'
@@ -94,18 +82,18 @@ export default function Home() {
   }, [selectedArticle])
 
   const stats = [
-    { label: "Active Citizens", value: "200K+", icon: Users },
-    { label: "Services Available", value: "50+", icon: Zap },
-    { label: "Requests Processed", value: "12K+", icon: Clock },
+    { label: "Community Members", value: "18,500+", icon: Users },
+    { label: "Services Offered", value: "25+", icon: Zap },
+    { label: "Requests Processed", value: "5,000+", icon: Clock },
   ]
 
   const services = [
-    { name: "Business Permit", description: "Apply for business permits", icon: "📋" },
-    { name: "Building Permit", description: "Construction permits", icon: "🏗️" },
-    { name: "Cedula", description: "Community tax certificate", icon: "📄" },
-    { name: "Barangay Clearance", description: "Apply for Barangay Clearance", icon: "💍" },
-    { name: "Health Certificate", description: "Medical clearance", icon: "🏥" },
-    { name: "Vaccination Records", description: "View vaccination history", icon: "💉" },
+    { name: "Barangay Clearance", description: "Apply for barangay clearance", icon: FileText },
+    { name: "Cedula", description: "Community tax certificate", icon: FileText },
+    { name: "Business Permit", description: "Business permit assistance", icon: Building },
+    { name: "Indigency Certificate", description: "Certificate of indigency", icon: Heart },
+    { name: "Residency Certificate", description: "Proof of residency", icon: Users },
+    { name: "Good Moral", description: "Certificate of good moral", icon: TrendingUp },
   ]
 
   const formatDate = (dateString: string) => {
@@ -125,7 +113,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-white">
       <Header />
 
       {/* Hero Section */}
@@ -133,29 +121,90 @@ export default function Home() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: "url('/calapancity.hall.jpg')",
+            backgroundImage: "url('/Pamploma_logo.png')",
           }}
         />
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-primary-600/80 via-accent-500/80 to-primary-500/80"
-          animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
-          transition={{ duration: 15, repeat: Number.POSITIVE_INFINITY }}
-        />
+        <div className="absolute inset-0 bg-gradient-to-r from-red-800/90 via-orange-700/90 to-green-800/90" />
+
+        {/* Decorative Elements */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-balance">
-              Welcome to Calapan City Government
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }} 
+            animate={{ opacity: 1, y: 0 }} 
+            transition={{ duration: 0.8 }}
+          >
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
+              className="w-24 h-1 bg-white rounded-full mx-auto mb-8"
+            />
+            
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight text-balance drop-shadow-lg">
+              Welcome to Barangay Pamplona Tres
             </h1>
-            <p className="text-lg md:text-xl mb-8 text-white/90 max-w-3xl mx-auto text-balance">
-              Access government services, stay informed, and connect with your community all in one place
+            
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="w-32 h-1 bg-white/80 rounded-full mx-auto mb-8"
+            />
+            
+            <p className="text-xl md:text-2xl mb-10 text-white/95 max-w-3xl mx-auto text-balance font-medium drop-shadow-md">
+              Your trusted partner in community services and governance in Las Piñas City
             </p>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+            >
+              <Link href="/services">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-10 py-4 bg-white text-orange-600 font-bold rounded-full shadow-2xl hover:shadow-white/20 transition-all text-lg"
+                >
+                  Explore Services
+                </motion.button>
+              </Link>
+              <Link href="/about">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-10 py-4 bg-white/10 backdrop-blur-sm border-2 border-white text-white font-bold rounded-full hover:bg-white/20 transition-all text-lg"
+                >
+                  Learn More
+                </motion.button>
+              </Link>
+            </motion.div>
           </motion.div>
+        </div>
+
+        {/* Wave Decoration */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg
+            className="w-full h-16 md:h-24"
+            viewBox="0 0 1440 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0 0L60 8.33333C120 16.6667 240 33.3333 360 41.6667C480 50 600 50 720 41.6667C840 33.3333 960 16.6667 1080 16.6667C1200 16.6667 1320 33.3333 1380 41.6667L1440 50V100H1380C1320 100 1200 100 1080 100C960 100 840 100 720 100C600 100 480 100 360 100C240 100 120 100 60 100H0V0Z"
+              fill="white"
+            />
+          </svg>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-background">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {stats.map((stat, i) => {
@@ -163,21 +212,22 @@ export default function Home() {
               return (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
                   viewport={{ once: true }}
-                  className="p-8 rounded-2xl bg-gradient-to-br from-primary-50 to-accent-50 border border-primary-200 text-center hover:shadow-lg transition-all"
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  className="p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-orange-300 text-center hover:shadow-2xl transition-all group"
                 >
-                  <div className="flex justify-center mb-4">
-                    <div className="p-4 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full">
-                      <Icon className="w-8 h-8 text-white" />
+                  <div className="flex justify-center mb-6">
+                    <div className="p-5 bg-gradient-to-br from-red-500 via-orange-500 to-green-500 rounded-full shadow-xl group-hover:scale-110 transition-transform">
+                      <Icon className="w-10 h-10 text-white" />
                     </div>
                   </div>
-                  <div className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-2">
+                  <div className="text-5xl font-bold bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent mb-3">
                     {stat.value}
                   </div>
-                  <div className="text-foreground/70 font-semibold">{stat.label}</div>
+                  <div className="text-gray-700 font-semibold text-lg">{stat.label}</div>
                 </motion.div>
               )
             })}
@@ -186,133 +236,174 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary-50 via-primary-100 to-accent-50">
-        <div className="max-w-7xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="mb-16 text-center">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-4">
-              Our Services
+      <section className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        {/* Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-red-50 via-orange-50 to-green-50" />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }} 
+            whileInView={{ opacity: 1, y: 0 }} 
+            viewport={{ once: true }}
+            className="mb-16 text-center"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent">
+                Our Services
+              </span>
             </h2>
-            <p className="text-lg text-foreground/60 max-w-2xl mx-auto">
-              Quick access to essential government services and documentation
+            <div className="w-32 h-1.5 bg-gradient-to-r from-red-500 via-orange-500 to-green-500 rounded-full mx-auto mb-4" />
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto font-medium">
+              Quick access to essential barangay services and documentation
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {services.map((service, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -8 }}
-                className="p-6 rounded-2xl bg-white border border-primary-100 hover:border-primary-300 hover:shadow-lg transition-all group"
-              >
-                <div className="text-4xl mb-4">{service.icon}</div>
-                <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary-600 transition-colors">
-                  {service.name}
-                </h3>
-                <p className="text-foreground/60 text-sm">{service.description}</p>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {services.map((service, i) => {
+              const Icon = service.icon
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -12, scale: 1.02 }}
+                  className="p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-orange-300 hover:shadow-2xl transition-all group"
+                >
+                  <div className="w-16 h-16 bg-gradient-to-br from-red-500 via-orange-500 to-green-500 rounded-full flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                    <Icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:bg-gradient-to-r group-hover:from-red-600 group-hover:via-orange-600 group-hover:to-green-600 group-hover:bg-clip-text group-hover:text-transparent transition-all">
+                    {service.name}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">{service.description}</p>
+                </motion.div>
+              )
+            })}
           </div>
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="text-center">
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            whileInView={{ opacity: 1 }} 
+            viewport={{ once: true }}
+            className="text-center"
+          >
             <Link href="/services">
               <motion.button
                 whileHover={{ scale: 1.05 }}
-                className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary-600 to-accent-600 text-white font-bold inline-flex items-center gap-2 shadow-lg hover:shadow-xl transition-all"
+                whileTap={{ scale: 0.95 }}
+                className="px-10 py-4 rounded-full bg-gradient-to-r from-red-600 via-orange-600 to-green-600 text-white font-bold inline-flex items-center gap-3 shadow-2xl hover:shadow-orange-500/50 transition-all text-lg"
               >
-                View All Services <ArrowRight className="w-4 h-4" />
+                View All Services <ArrowRight className="w-5 h-5" />
               </motion.button>
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* Announcements Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-background">
+      {/* News Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="mb-16 text-center">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-4">
-              Latest Updates
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }} 
+            whileInView={{ opacity: 1, y: 0 }} 
+            viewport={{ once: true }}
+            className="mb-16 text-center"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent">
+                Latest Updates
+              </span>
             </h2>
-            <p className="text-lg text-foreground/60 max-w-2xl mx-auto">
-              Stay informed with recent announcements from your local government
+            <div className="w-32 h-1.5 bg-gradient-to-r from-red-500 via-orange-500 to-green-500 rounded-full mx-auto mb-4" />
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto font-medium">
+              Stay informed with recent news and announcements from our barangay
             </p>
           </motion.div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-500 animate-pulse h-64"
+                  className="p-6 rounded-3xl bg-gradient-to-br from-red-200 via-orange-200 to-green-200 animate-pulse h-96"
                 />
               ))}
             </div>
           ) : news.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               {news.slice(0, 3).map((item, i) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
                   viewport={{ once: true }}
-                  whileHover={{ y: -8 }}
+                  whileHover={{ y: -12, scale: 1.02 }}
                   onClick={() => setSelectedArticle(item)}
-                  className="rounded-2xl bg-white overflow-hidden shadow-lg hover:shadow-xl transition-all group cursor-pointer border border-primary-100"
+                  className="group rounded-3xl bg-white overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer border-2 border-gray-100 hover:border-orange-300"
                 >
-                  {/* Image Section */}
-                  <div className="relative h-48 overflow-hidden bg-gradient-to-br from-primary-500 to-accent-500">
+                  <div className="relative h-56 overflow-hidden bg-gradient-to-br from-red-100 via-orange-100 to-green-100">
                     {item.image ? (
                       <img
                         src={`${process.env.NEXT_PUBLIC_IMAGE_URL || ""}/${item.image}`}
                         alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-white text-6xl">
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-red-500 via-orange-500 to-green-500 text-white text-6xl">
                         📰
                       </div>
                     )}
                     <div className="absolute top-4 right-4">
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/90 text-primary-600">
+                      <span className="px-4 py-2 rounded-full text-xs font-bold uppercase bg-gradient-to-r from-red-500 via-orange-500 to-green-500 text-white shadow-lg">
                         {getCategoryLabel(item.category)}
                       </span>
                     </div>
                   </div>
 
-                  {/* Content Section */}
                   <div className="p-6">
-                    <p className="text-sm text-foreground/60 mb-2">
+                    <p className="text-sm text-gray-500 mb-3 flex items-center gap-2 font-medium">
+                      <Clock className="w-4 h-4" />
                       {item.published_at ? formatDate(item.published_at) : formatDate(item.created_at)}
                     </p>
-                    <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2 group-hover:text-primary-600 transition-colors">
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2 group-hover:bg-gradient-to-r group-hover:from-red-600 group-hover:via-orange-600 group-hover:to-green-600 group-hover:bg-clip-text group-hover:text-transparent transition-all">
                       {item.title}
                     </h3>
-                    <p className="text-foreground/70 text-sm line-clamp-3">
+                    <p className="text-gray-600 line-clamp-3 leading-relaxed mb-4">
                       {item.content.substring(0, 120)}...
                     </p>
-                   
+                    <motion.div
+                      whileHover={{ x: 5 }}
+                      className="inline-flex items-center gap-2 text-sm font-bold bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent"
+                    >
+                      Read More
+                      <ArrowRight className="w-4 h-4 text-orange-500" />
+                    </motion.div>
                   </div>
                 </motion.div>
               ))}
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-foreground/60">No news available at the moment.</p>
+              <p className="text-gray-600">No news available at the moment.</p>
             </div>
           )}
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="text-center">
-            <Link href="/announcements">
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            whileInView={{ opacity: 1 }} 
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <Link href="/news">
               <motion.button
                 whileHover={{ scale: 1.05 }}
-                className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary-600 to-accent-600 text-white font-bold inline-flex items-center gap-2 shadow-lg hover:shadow-xl transition-all"
+                whileTap={{ scale: 0.95 }}
+                className="px-10 py-4 rounded-full bg-gradient-to-r from-red-600 via-orange-600 to-green-600 text-white font-bold inline-flex items-center gap-3 shadow-2xl hover:shadow-orange-500/50 transition-all text-lg"
               >
-                View All Updates <ArrowRight className="w-4 h-4" />
+                View All News <ArrowRight className="w-5 h-5" />
               </motion.button>
             </Link>
           </motion.div>
@@ -327,17 +418,17 @@ export default function Home() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedArticle(null)}
-            className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto"
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.8, opacity: 0, y: 50 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.8, opacity: 0, y: 50 }}
+              transition={{ type: "spring", damping: 25 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+              className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
             >
-              {/* Modal Header with Image */}
-              <div className="relative h-64 md:h-80 overflow-hidden">
+              <div className="relative h-72 md:h-96 overflow-hidden">
                 {selectedArticle.image ? (
                   <img
                     src={`${process.env.NEXT_PUBLIC_IMAGE_URL || ""}/${selectedArticle.image}`}
@@ -345,67 +436,73 @@ export default function Home() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-r from-primary-500 via-accent-500 to-primary-600 flex items-center justify-center text-white text-8xl">
+                  <div className="w-full h-full bg-gradient-to-r from-red-500 via-orange-500 to-green-500 flex items-center justify-center text-white text-8xl">
                     📰
                   </div>
                 )}
-                <button
+                
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                
+                <motion.button
+                  whileHover={{ scale: 1.1, rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedArticle(null)}
-                  className="absolute top-4 right-4 bg-white rounded-full p-2 shadow-lg hover:bg-slate-100 transition-colors"
+                  className="absolute top-6 right-6 bg-white/90 backdrop-blur-sm rounded-full p-3 shadow-xl hover:bg-white transition-colors z-10"
                   aria-label="Close modal"
                 >
-                  <X className="w-6 h-6 text-slate-700" />
-                </button>
+                  <X className="w-6 h-6 text-gray-700" />
+                </motion.button>
+
+                <div className="absolute bottom-6 left-6">
+                  <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold uppercase bg-gradient-to-r from-red-500 via-orange-500 to-green-500 text-white shadow-xl">
+                    {getCategoryLabel(selectedArticle.category)}
+                  </span>
+                </div>
               </div>
 
-              {/* Modal Content */}
-              <div className="p-6 md:p-8">
-                {/* Category Badge */}
-                <span className="inline-block bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium mb-4">
-                  {getCategoryLabel(selectedArticle.category)}
-                </span>
+              <div className="flex-1 overflow-y-auto p-8 md:p-10">
+                <div className="space-y-6">
+                  <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent leading-tight">
+                    {selectedArticle.title}
+                  </h2>
 
-                {/* Title */}
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                  {selectedArticle.title}
-                </h2>
-
-                {/* Meta Info */}
-                <div className="flex items-center gap-4 text-slate-600 mb-6 pb-6 border-b border-slate-200">
-                  <div className="flex items-center gap-2">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <span>
-                      {selectedArticle.published_at ? formatDate(selectedArticle.published_at) : formatDate(selectedArticle.created_at)}
-                    </span>
-                  </div>
-                  {selectedArticle.author && (
-                    <div className="flex items-center gap-2">
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
-                      <span>By {selectedArticle.author.name}</span>
+                  <div className="flex flex-wrap items-center gap-6 pb-6 border-b-2 border-gray-200">
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <div className="w-10 h-10 bg-gradient-to-br from-red-100 via-orange-100 to-green-100 rounded-full flex items-center justify-center">
+                        <Calendar className="w-5 h-5 text-orange-600" />
+                      </div>
+                      <span className="font-medium">
+                        {selectedArticle.published_at ? formatDate(selectedArticle.published_at) : formatDate(selectedArticle.created_at)}
+                      </span>
                     </div>
-                  )}
-                </div>
+                    
+                    {selectedArticle.author && (
+                      <div className="flex items-center gap-2 text-gray-600">
+                        <div className="w-10 h-10 bg-gradient-to-br from-red-100 via-orange-100 to-green-100 rounded-full flex items-center justify-center">
+                          <User className="w-5 h-5 text-orange-600" />
+                        </div>
+                        <span className="font-medium">By {selectedArticle.author.name}</span>
+                      </div>
+                    )}
+                  </div>
 
-                {/* Content */}
-                <div className="prose prose-slate max-w-none">
-                  <p className="text-slate-700 text-lg leading-relaxed whitespace-pre-line">
-                    {selectedArticle.content}
-                  </p>
+                  <div className="prose prose-lg max-w-none">
+                    <p className="text-gray-700 text-lg leading-relaxed whitespace-pre-line">
+                      {selectedArticle.content}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Modal Footer */}
-              <div className="bg-slate-50 px-6 md:px-8 py-4 border-t border-slate-200">
-                <button
+              <div className="border-t-2 border-gray-200 px-8 md:px-10 py-6 bg-gradient-to-r from-red-50 via-orange-50 to-green-50">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => setSelectedArticle(null)}
-                  className="w-full md:w-auto px-6 py-2 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
+                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-red-600 via-orange-600 to-green-600 text-white rounded-full hover:shadow-2xl transition-all font-bold text-lg"
                 >
                   Close
-                </button>
+                </motion.button>
               </div>
             </motion.div>
           </motion.div>
@@ -413,20 +510,40 @@ export default function Home() {
       </AnimatePresence>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-primary-600 via-accent-500 to-primary-500">
-        <div className="max-w-3xl mx-auto text-center text-white">
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} className="space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold leading-tight">Ready to Get Started?</h2>
-            <p className="text-lg text-white/90 max-w-2xl mx-auto">
-              Join thousands of citizens using our platform to access services and stay connected
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-red-600 via-orange-600 to-green-600 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+        
+        <div className="max-w-4xl mx-auto text-center text-white relative z-10">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }} 
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight drop-shadow-lg">
+              Ready to Get Started?
+            </h2>
+            <p className="text-xl text-white/95 max-w-2xl mx-auto font-medium drop-shadow-md">
+              Join thousands of residents using our platform to access services and stay connected with our community
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/register">
                 <motion.button
                   whileHover={{ scale: 1.05 }}
-                  className="px-8 py-3 bg-white text-primary-600 font-bold rounded-lg hover:shadow-lg transition-all"
+                  whileTap={{ scale: 0.95 }}
+                  className="px-10 py-4 bg-white text-orange-600 font-bold rounded-full shadow-2xl hover:shadow-white/20 transition-all text-lg"
                 >
                   Sign Up Today
+                </motion.button>
+              </Link>
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-10 py-4 bg-white/10 backdrop-blur-sm border-2 border-white text-white font-bold rounded-full hover:bg-white/20 transition-all text-lg"
+                >
+                  Contact Us
                 </motion.button>
               </Link>
             </div>

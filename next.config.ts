@@ -10,6 +10,7 @@ const nextConfig = {
         pathname: '/images/**',
       },
     ],
+    unoptimized: true, // Add this to allow local images from public folder
   },
   headers: async () => {
     return [

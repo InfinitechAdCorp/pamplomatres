@@ -1,77 +1,59 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Search } from "lucide-react"
+import { Search, FileText, Building, Heart, Users, TrendingUp, Award, MapPin, Baby, Briefcase } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
 
 const services = [
   {
     id: 1,
-    icon: "📋",
-    name: "Business Permit",
-    description: "Apply for business permits online"
+    icon: FileText,
+    name: "Barangay Clearance",
+    description: "Apply for barangay clearance certificate"
   },
   {
     id: 2,
-    icon: "🏗️",
-    name: "Building Permit",
-    description: "Construction and renovation permits"
+    icon: FileText,
+    name: "Cedula",
+    description: "Community tax certificate application"
   },
   {
     id: 3,
-    icon: "📄",
-    name: "Cedula",
-    description: "Community tax certificate"
+    icon: Building,
+    name: "Business Permit",
+    description: "Business permit assistance and processing"
   },
   {
     id: 4,
-    icon: "💍",
-    name: "Marriage License",
-    description: "Marriage certificate application"
+    icon: Heart,
+    name: "Indigency Certificate",
+    description: "Certificate of indigency for qualified residents"
   },
   {
     id: 5,
-    icon: "🏥",
-    name: "Health Certificate",
-    description: "Medical clearance documents"
+    icon: Users,
+    name: "Residency Certificate",
+    description: "Proof of residency certification"
   },
   {
     id: 6,
-    icon: "💉",
-    name: "Vaccination Records",
-    description: "View your vaccination history"
-  },
-  {
-    id: 7,
-    icon: "⚕️",
-    name: "Medical Assistance",
-    description: "Request medical support services"
+    icon: TrendingUp,
+    name: "Good Moral Certificate",
+    description: "Certificate of good moral character"
   },
   {
     id: 8,
-    icon: "👮",
-    name: "Police Clearance",
-    description: "Police clearance certificate"
-  },
-  {
-    id: 9,
-    icon: "🚒",
-    name: "Fire Safety",
-    description: "Fire safety inspections"
-  },
-  {
-    id: 10,
-    icon: "📝",
-    name: "Barangay Clearance",
-    description: "Barangay clearance certificate"
+    icon: MapPin,
+    name: "Barangay Blotter",
+    description: "Report and record incidents"
   },
 ]
 
 const stats = [
-  { label: "Active Services", value: "50+", icon: "✓" },
-  { label: "Citizens Served", value: "200K+", icon: "👥" },
-  { label: "Requests Processed", value: "12K+", icon: "📊" },
+  { label: "Active Services", value: "7+", icon: FileText },
+  { label: "Residents Served", value: "18,500+", icon: Users },
+  { label: "Requests Processed", value: "5,000+", icon: TrendingUp },
 ]
 
 export default function ServicesSection() {
@@ -85,104 +67,145 @@ export default function ServicesSection() {
 
   return (
     <>
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20 px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            All Government Services
-          </h1>
-          <p className="text-xl text-primary-100">
-            Access comprehensive government services designed to serve you better
-          </p>
-        </motion.div>
-      </div>
+ 
 
-      {/* Search Bar */}
-      <div className="max-w-6xl mx-auto px-4 -mt-8">
-        <div className="bg-white rounded-lg shadow-lg p-2">
-          <div className="relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Search services..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-lg text-foreground focus:outline-none focus:ring-2 focus:ring-accent-400"
-            />
-          </div>
-        </div>
-      </div>
+   
+    
 
       {/* Services Grid */}
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredServices.map((service, i) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              className="bg-white rounded-lg shadow-md p-6 border border-gray-200"
-            >
-              <div className="text-4xl mb-4">{service.icon}</div>
-              <h3 className="text-xl font-semibold mb-2 text-foreground">
-                {service.name}
-              </h3>
-              <p className="text-muted-foreground mb-4">{service.description}</p>
-            </motion.div>
-          ))}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-16 text-center"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              <span className="bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent">
+                Available Services
+              </span>
+            </h2>
+            <div className="w-32 h-1.5 bg-gradient-to-r from-red-500 via-orange-500 to-green-500 rounded-full mx-auto mb-4" />
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto font-medium">
+              Quick access to essential barangay services and documentation
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredServices.map((service, i) => {
+              const Icon = service.icon
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05, duration: 0.5 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -12, scale: 1.02 }}
+                  className="p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-orange-300 hover:shadow-2xl transition-all group cursor-pointer"
+                >
+                  <div className="w-16 h-16 bg-gradient-to-br from-red-500 via-orange-500 to-green-500 rounded-full flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
+                    <Icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:bg-gradient-to-r group-hover:from-red-600 group-hover:via-orange-600 group-hover:to-green-600 group-hover:bg-clip-text group-hover:text-transparent transition-all">
+                    {service.name}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">{service.description}</p>
+                </motion.div>
+              )
+            })}
+          </div>
+
           {filteredServices.length === 0 && (
-            <div className="col-span-full text-center py-12 text-muted-foreground">
-              No services found matching your search
+            <div className="text-center py-16">
+              <div className="w-24 h-24 bg-gradient-to-br from-red-500 via-orange-500 to-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl">
+                <Search className="w-12 h-12 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent mb-3">
+                No Services Found
+              </h3>
+              <p className="text-gray-600 text-lg">Try searching with different keywords</p>
             </div>
           )}
         </div>
-      </div>
+      </section>
 
       {/* Stats Section */}
-      <div className="bg-gray-50 py-16 px-4">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="text-center"
-            >
-              <div className="text-4xl mb-2">{stat.icon}</div>
-              <div className="text-3xl font-bold text-primary-600 mb-1">
-                {stat.value}
-              </div>
-              <div className="text-muted-foreground">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+      <section className="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-red-50 via-orange-50 to-green-50" />
 
-      {/* CTA */}
-      <div className="bg-gradient-to-r from-accent-500 to-accent-600 text-white py-16 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-4">Need Help?</h2>
-          <p className="text-xl mb-8 text-accent-100">
-            Contact our support team for any questions about our services
-          </p>
-          <Link href="/support">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-white text-accent-600 px-8 py-3 rounded-lg font-semibold hover:bg-accent-50 transition-colors"
-            >
-              Get Support
-            </motion.button>
-          </Link>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {stats.map((stat, i) => {
+              const Icon = stat.icon
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  className="p-8 rounded-3xl bg-white border-2 border-gray-100 hover:border-orange-300 text-center hover:shadow-2xl transition-all group"
+                >
+                  <div className="flex justify-center mb-6">
+                    <div className="p-5 bg-gradient-to-br from-red-500 via-orange-500 to-green-500 rounded-full shadow-xl group-hover:scale-110 transition-transform">
+                      <Icon className="w-10 h-10 text-white" />
+                    </div>
+                  </div>
+                  <div className="text-5xl font-bold bg-gradient-to-r from-red-600 via-orange-600 to-green-600 bg-clip-text text-transparent mb-3">
+                    {stat.value}
+                  </div>
+                  <div className="text-gray-700 font-semibold text-lg">{stat.label}</div>
+                </motion.div>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-red-600 via-orange-600 to-green-600 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full blur-3xl" />
+
+        <div className="max-w-4xl mx-auto text-center text-white relative z-10">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight drop-shadow-lg">
+              Need Assistance?
+            </h2>
+            <p className="text-xl text-white/95 max-w-2xl mx-auto font-medium drop-shadow-md">
+              Our team is ready to help you with any questions about our services
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-10 py-4 bg-white text-orange-600 font-bold rounded-full shadow-2xl hover:shadow-white/20 transition-all text-lg"
+                >
+                  Contact Us
+                </motion.button>
+              </Link>
+              <Link href="/about">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-10 py-4 bg-white/10 backdrop-blur-sm border-2 border-white text-white font-bold rounded-full hover:bg-white/20 transition-all text-lg"
+                >
+                  Learn More
+                </motion.button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </>
   )
 }

@@ -64,7 +64,7 @@ export default function CookiesPage() {
             <section className="space-y-4">
               <h2 className="text-2xl font-bold text-foreground">5. Contact Us</h2>
               <p className="text-foreground/70">
-                If you have questions about our cookie policy, please contact us at info@calapan.gov.ph or call +63
+                If you have questions about our cookie policy, please contact us at info@Pamploma Tres.gov.ph or call +63
                 (123) 456-7890.
               </p>
             </section>

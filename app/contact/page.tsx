@@ -8,18 +8,15 @@ import { useState } from "react"
 
 function Map() {
   return (
-    <div style={{ width: '100%', height: '400px' }}>
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3881.535729495896!2d121.18033177572742!3d13.37911950581156!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bce92544f3d819%3A0x29a37a79f34acaa2!2sCalapan%20City%20Hall!5e0!3m2!1sen!2sph!4v1763345133260!5m2!1sen!2sph"
-        width="100%"
-        height="450"
-        style={{ border: 0 }}
-        title="Calapan City Map"
-        allowFullScreen
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
-    </div>
+   <div className="w-full h-[500px]">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3863.5080063712476!2d120.97978174729064!3d14.455493844679417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397cde32848c3d7%3A0xeeaef0ae39538a8b!2s1%20Metals%20Rd%2C%20Las%20Pi%C3%B1as%2C%201750%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1763974724562!5m2!1sen!2sph"
+    className="w-full h-full rounded-xl border-0"
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+  />
+</div>
   );
 }
 
@@ -35,11 +32,36 @@ export default function ContactPage() {
     type: 'success' | 'error' | null
     message: string
   }>({ type: null, message: '' })
+  const [errors, setErrors] = useState<{
+    name?: string
+    email?: string
+  }>({})
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
     setSubmitStatus({ type: null, message: '' })
+    setErrors({})
+
+    // Validation
+    const newErrors: { name?: string; email?: string } = {}
+    
+    // Name validation - no numbers allowed
+    if (/\d/.test(formData.name)) {
+      newErrors.name = 'Name cannot contain numbers'
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email address'
+    }
+    
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors)
+      setIsSubmitting(false)
+      return
+    }
 
     try {
       const response = await fetch('/api/contact', {
@@ -81,8 +103,8 @@ export default function ContactPage() {
   return (
     <PageLayout
       title="Contact Us"
-      subtitle="Get in touch with Calapan City Government"
-      image="/Calapan_City_Hall.jpg"
+      subtitle="Get in touch with Pamploma Tres Community"
+      image="/newspaper-journalism-city-news.jpg"
     >
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
@@ -116,24 +138,57 @@ export default function ContactPage() {
                   <input
                     type="text"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-lg border border-orange-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
+                    onChange={(e) => {
+                      const value = e.target.value
+                      // Block numbers from being typed
+                      if (!/\d/.test(value)) {
+                        setFormData({ ...formData, name: value })
+                        if (errors.name) setErrors({ ...errors, name: undefined })
+                      }
+                    }}
+                    onBlur={() => {
+                      // Validate on blur
+                      if (formData.name && /\d/.test(formData.name)) {
+                        setErrors({ ...errors, name: 'Name cannot contain numbers' })
+                      }
+                    }}
+                    className={`w-full px-4 py-3 rounded-lg border ${
+                      errors.name ? 'border-red-500' : 'border-orange-200'
+                    } focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition`}
                     placeholder="Your name"
                     required
                     disabled={isSubmitting}
                   />
+                  {errors.name && (
+                    <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
                   <input
                     type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-lg border border-orange-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
+                    onChange={(e) => {
+                      setFormData({ ...formData, email: e.target.value })
+                      if (errors.email) setErrors({ ...errors, email: undefined })
+                    }}
+                    onBlur={() => {
+                      // Validate on blur (when leaving the field)
+                      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                      if (formData.email && !emailRegex.test(formData.email)) {
+                        setErrors({ ...errors, email: 'Please enter a valid email address' })
+                      }
+                    }}
+                    className={`w-full px-4 py-3 rounded-lg border ${
+                      errors.email ? 'border-red-500' : 'border-orange-200'
+                    } focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition`}
                     placeholder="your@email.com"
                     required
                     disabled={isSubmitting}
                   />
+                  {errors.email && (
+                    <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
@@ -200,25 +255,26 @@ export default function ContactPage() {
             className="space-y-6"
           >
             {[
-              {
-                icon: MapPin,
-                title: "Office Location",
-                details: "Calapan City Hall, Calapan, Oriental Mindoro, Philippines",
-                link: "https://maps.google.com/?q=Calapan+City+Hall",
-                isExternal: true,
-              },
+             {
+  icon: MapPin,
+  title: "Office Location",
+  details: "P1 Metals Rd., Camella 4A, Las Piñas, Philippines",
+  link: "https://maps.app.goo.gl/8kzbXckLdXSNE96z5",
+  isExternal: true,
+},
+
               {
                 icon: Phone,
                 title: "Phone",
-                details: "(043) 288-2561",
-                link: "tel:+6343-288-2561",
+                details: "(02) 8872-9664",
+                link: "tel:(02) 8872-9664",
                 isExternal: false,
               },
               {
                 icon: Mail,
                 title: "Email",
-                details: "cad.calapancity@gmail.com",
-                link: "mailto:cad.calapancity@gmail.com",
+                details: "barangay.pamplonatres.lpc@gmail.com",
+                link: "mailto:barangay.pamplonatres.lpc@gmail.com",
                 isExternal: false,
               },
               {

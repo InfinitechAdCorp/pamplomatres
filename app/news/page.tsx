@@ -7,8 +7,8 @@ export default function NewsPage() {
   return (
     <PageLayout
       title="News"
-      subtitle="Read the latest stories from Calapan City"
-      image="/news-calapan.jpg"
+      subtitle="Read the latest stories from Pamploma Tres"
+      image="/news_banner.png"
     >
       <NewsSection />
     </PageLayout>

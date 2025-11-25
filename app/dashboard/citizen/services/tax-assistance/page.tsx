@@ -104,7 +104,7 @@ export default function TaxAssistanceGuide() {
         },
         {
           title: "Real Property Tax",
-          content: "Learn about property tax assessment, payment procedures, and available discounts in Calapan City.",
+          content: "Learn about property tax assessment, payment procedures, and available discounts in Pamploma Tres City.",
           fullContent: (
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
@@ -114,7 +114,7 @@ export default function TaxAssistanceGuide() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">What is Real Property Tax?</h4>
                   <p className="text-sm text-gray-600">
-                    RPT is a local tax imposed on real property (land, buildings, machinery) based on its assessed value. The tax rate in Calapan City is determined by local ordinance.
+                    RPT is a local tax imposed on real property (land, buildings, machinery) based on its assessed value. The tax rate in Pamploma Tres City is determined by local ordinance.
                   </p>
                 </div>
                 <div>
@@ -126,7 +126,7 @@ export default function TaxAssistanceGuide() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Tax Rates in Calapan City</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">Tax Rates in Pamploma Tres City</h4>
                   <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
                     <li>Basic Real Property Tax: 1-2% of assessed value</li>
                     <li>Special Education Fund (SEF): 1% additional</li>
@@ -199,7 +199,7 @@ export default function TaxAssistanceGuide() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">Payment Plan Options</h4>
                   <p className="text-sm text-gray-600 mb-2">
-                    Calapan City offers installment plans for taxpayers with delinquent accounts:
+                    Pamploma Tres City offers installment plans for taxpayers with delinquent accounts:
                   </p>
                   <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
                     <li><strong>Quarterly Installment:</strong> Pay in 4 equal installments throughout the year</li>
@@ -240,11 +240,11 @@ export default function TaxAssistanceGuide() {
         },
         {
           title: "Business Tax Incentives",
-          content: "Explore available tax incentives for businesses in Calapan City.",
+          content: "Explore available tax incentives for businesses in Pamploma Tres City.",
           fullContent: (
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
-                Calapan City offers various tax incentives to encourage business development and job creation.
+                Pamploma Tres City offers various tax incentives to encourage business development and job creation.
               </p>
               <div className="space-y-3">
                 <div>
@@ -270,7 +270,7 @@ export default function TaxAssistanceGuide() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">Eligibility Requirements</h4>
                   <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-                    <li>Registered business in Calapan City</li>
+                    <li>Registered business in Pamploma Tres City</li>
                     <li>Compliance with all local and national regulations</li>
                     <li>Updated tax payments and business permits</li>
                     <li>Meets specific criteria for the incentive program</li>
@@ -369,7 +369,7 @@ export default function TaxAssistanceGuide() {
                 </p>
                 <div className="space-y-1 text-sm">
                   <p className="text-gray-700"><strong>Office Hours:</strong> Monday - Friday, 8:00 AM - 5:00 PM</p>
-                  <p className="text-gray-700"><strong>Contact:</strong> (043) 288-7777 | tax@calapancity.gov.ph</p>
+                  <p className="text-gray-700"><strong>Contact:</strong> (043) 288-7777 | tax@Pamploma Trescity.gov.ph</p>
                 </div>
               </div>
             </div>

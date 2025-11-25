@@ -11,7 +11,7 @@ export default function PoliceClearanceGuide() {
             <Shield className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Police Clearance Guide</h1>
-          <p className="text-gray-600">Learn how to obtain your police clearance certificate in Calapan City</p>
+          <p className="text-gray-600">Learn how to obtain your police clearance certificate in Pamploma Tres City</p>
         </div>
 
         <Card className="mb-6 border-l-4 border-l-orange-600">
@@ -21,7 +21,7 @@ export default function PoliceClearanceGuide() {
               <div>
                 <CardTitle className="text-lg">Important Notice</CardTitle>
                 <CardDescription>
-                  Police clearance is processed directly by the Philippine National Police (PNP). The City Government of Calapan does not issue police clearance certificates.
+                  Police clearance is processed directly by the Philippine National Police (PNP). The City Government of Pamploma Tres does not issue police clearance certificates.
                 </CardDescription>
               </div>
             </div>
@@ -109,18 +109,18 @@ export default function PoliceClearanceGuide() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="w-5 h-5 text-orange-600" />
-              Where to Apply in Calapan City
+              Where to Apply in Pamploma Tres City
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="bg-orange-50 p-4 rounded-lg">
               <h4 className="font-semibold mb-2 flex items-center gap-2">
                 <Shield className="w-4 h-4" />
-                Calapan City Police Station
+                Pamploma Tres City Police Station
               </h4>
               <div className="space-y-1 text-sm text-gray-700">
                 <p>
-                  <strong>Address:</strong> Calapan City Police Station, Oriental Mindoro
+                  <strong>Address:</strong> Pamploma Tres City Police Station, Oriental Mindoro
                 </p>
                 <p>
                   <strong>Alternative:</strong> Visit your nearest police station in your barangay
@@ -149,7 +149,7 @@ export default function PoliceClearanceGuide() {
                 },
                 {
                   title: "Visit Police Station",
-                  desc: "Go to Calapan City Police Station or your barangay police station",
+                  desc: "Go to Pamploma Tres City Police Station or your barangay police station",
                 },
                 {
                   title: "Fill Out Application Form",

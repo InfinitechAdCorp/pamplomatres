@@ -17,7 +17,8 @@ import {
   MapPin,
   Bell,
   LogOut,
-  ChevronUp
+  ChevronUp,
+   File,
 } from 'lucide-react';
 
 export default function CitizenBottomNav() {
@@ -33,14 +34,21 @@ export default function CitizenBottomNav() {
   ];
 
   const quickAccessItems = [
-    { icon: Newspaper, label: 'News', path: '/dashboard/citizen/news' },
-    { icon: FileText, label: 'Citizen Guide', path: '/dashboard/citizen/citizen-guide' },
-    { icon: GraduationCap, label: 'Students', path: '/dashboard/citizen/students' },
-    { icon: Rocket, label: 'Startup', path: '/dashboard/citizen/startup' },
-    { icon: Building2, label: 'Business', path: '/dashboard/citizen/business' },
-    { icon: MapPin, label: 'City Map', path: '/dashboard/citizen/city-map' },
-    { icon: Bell, label: 'Alerts', path: '/dashboard/citizen/alerts' },
-  ];
+  { icon: Newspaper, label: 'News', path: '/dashboard/citizen/news' },
+  { icon: FileText, label: 'Citizen Guide', path: '/dashboard/citizen/citizen-guide' },
+  { icon: GraduationCap, label: 'Students', path: '/dashboard/citizen/students' },
+  { icon: Rocket, label: 'Startup', path: '/dashboard/citizen/startup' },
+  { icon: Building2, label: 'Business', path: '/dashboard/citizen/business' },
+  { icon: MapPin, label: 'City Map', path: '/dashboard/citizen/city-map' },
+  { icon: Bell, label: 'Alerts', path: '/dashboard/citizen/alerts' },
+
+  // ✅ Newly added items
+  { icon: File, label: 'Certificate of Indigency', path: '/dashboard/citizen/services/certificate-of-indigency' },
+  { icon: File, label: 'Residency Certificate', path: '/dashboard/citizen/services/residency-certificate' },
+    { icon: File, label: 'Good Moral Certificate', path: '/dashboard/citizen/services/good-moral' },
+       { icon: File, label: 'Barangay Blotter', path: '/dashboard/citizen/services/barangay-blotter' },
+];
+
 
   const isActive = (path: string) => pathname === path;
 

@@ -11,7 +11,7 @@ export default function FireSafetyGuide() {
             <Flame className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Fire Safety Inspection Guide</h1>
-          <p className="text-gray-600">Learn how to get your Fire Safety Inspection Certificate (FSIC) in Calapan City</p>
+          <p className="text-gray-600">Learn how to get your Fire Safety Inspection Certificate (FSIC) in Pamploma Tres City</p>
         </div>
 
         <Card className="mb-6 border-l-4 border-l-orange-600">
@@ -21,7 +21,7 @@ export default function FireSafetyGuide() {
               <div>
                 <CardTitle className="text-lg">Important Notice</CardTitle>
                 <CardDescription>
-                  Fire Safety Inspection Certificate (FSIC) is processed directly by the Bureau of Fire Protection (BFP). The City Government of Calapan does not issue FSIC. Please visit the BFP Calapan City Fire Station.
+                  Fire Safety Inspection Certificate (FSIC) is processed directly by the Bureau of Fire Protection (BFP). The City Government of Pamploma Tres does not issue FSIC. Please visit the BFP Pamploma Tres City Fire Station.
                 </CardDescription>
               </div>
             </div>
@@ -171,20 +171,20 @@ export default function FireSafetyGuide() {
             <div className="bg-orange-50 p-4 rounded-lg">
               <h4 className="font-semibold mb-2 flex items-center gap-2">
                 <Flame className="w-4 h-4" />
-                Bureau of Fire Protection - Calapan City
+                Bureau of Fire Protection - Pamploma Tres City
               </h4>
               <div className="space-y-1 text-sm text-gray-700">
                 <p>
-                  <strong>Office:</strong> BFP Calapan City Fire Station
+                  <strong>Office:</strong> BFP Pamploma Tres City Fire Station
                 </p>
                 <p>
-                  <strong>Address:</strong> Calapan City, Oriental Mindoro
+                  <strong>Address:</strong> Pamploma Tres City, Oriental Mindoro
                 </p>
                 <p>
                   <strong>Office Hours:</strong> Monday to Friday, 8:00 AM - 5:00 PM
                 </p>
                 <p className="text-xs text-gray-600 mt-2">
-                  Note: Contact the BFP Calapan office for exact location and to schedule your inspection
+                  Note: Contact the BFP Pamploma Tres office for exact location and to schedule your inspection
                 </p>
               </div>
             </div>
@@ -203,8 +203,8 @@ export default function FireSafetyGuide() {
                   desc: "Gather all necessary documents and ensure fire safety equipment is installed",
                 },
                 {
-                  title: "Visit BFP Calapan",
-                  desc: "Go to BFP Calapan Fire Station and submit application form with requirements",
+                  title: "Visit BFP Pamploma Tres",
+                  desc: "Go to BFP Pamploma Tres Fire Station and submit application form with requirements",
                 },
                 {
                   title: "Pay Inspection Fee",
@@ -264,7 +264,7 @@ export default function FireSafetyGuide() {
                 <strong>Large Establishments:</strong> ₱5,000 and above
               </p>
               <p className="text-xs text-gray-600 mt-3">
-                Note: Exact fees should be confirmed with BFP Calapan office as rates may vary
+                Note: Exact fees should be confirmed with BFP Pamploma Tres office as rates may vary
               </p>
             </div>
           </CardContent>

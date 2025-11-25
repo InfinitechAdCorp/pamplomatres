@@ -24,12 +24,12 @@ export default function ContactSection() {
     {
       icon: Mail,
       title: "Email",
-      info: "info@calapancity.gov.ph",
+      info: "info@Pamploma Trescity.gov.ph",
     },
     {
       icon: MapPin,
       title: "Address",
-      info: "Calapan City, Oriental Mindoro",
+      info: "Pamploma Tres City, Oriental Mindoro",
     },
   ]
 

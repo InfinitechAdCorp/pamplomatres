@@ -285,8 +285,7 @@ export default function AdminNewsPage() {
       }
 
       const url = modalMode === "create" ? "/api/admin/news" : `/api/admin/news/${selectedNews?.id}`
-      const method = modalMode === "create" ? "POST" : "PATCH"
-
+     const method = "POST" 
       console.log("Submitting news:", { url, method })
 
       const response = await fetch(url, {

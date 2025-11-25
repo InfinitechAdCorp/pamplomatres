@@ -7,9 +7,9 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams
     const queryString = searchParams.toString()
     
-    console.log("[v0] News API GET - Fetching from:", `${API_URL}/api/news/published${queryString ? `?${queryString}` : ''}`)
+    console.log("[v0] News API GET - Fetching from:", `${API_URL}/news/published${queryString ? `?${queryString}` : ''}`)
 
-    const response = await fetch(`${API_URL}/api/news/published${queryString ? `?${queryString}` : ''}`, {
+    const response = await fetch(`${API_URL}/news/published${queryString ? `?${queryString}` : ''}`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData()
 
-    console.log("[v0] News API - Sending request to:", `${API_URL}/api/news`)
+    console.log("[v0] News API - Sending request to:", `${API_URL}/news`)
     console.log("[v0] News API - FormData entries:")
     for (const [key, value] of formData.entries()) {
       if (value instanceof File) {
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const response = await fetch(`${API_URL}/api/news`, {
+    const response = await fetch(`${API_URL}/news`, {
       method: "POST",
       body: formData,
       headers: {

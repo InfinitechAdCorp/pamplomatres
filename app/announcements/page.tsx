@@ -6,8 +6,8 @@ export default function AnnouncementsPage() {
   return (
     <PageLayout
       title="Announcements"
-      subtitle="Stay updated with the latest news from Calapan City"
-      image="/SSSS.jpg"
+      subtitle="Stay updated with the latest news from Pamploma Tres"
+      image="/using-announcements.jpg"
     >
       <AnnouncementsSection />
     </PageLayout>

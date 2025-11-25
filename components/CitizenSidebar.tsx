@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -15,7 +15,8 @@ import {
   Building2,
   MapPin,
   Bell,
-  LogOut
+  LogOut,
+  File  // Added icon for "Certificate of Indigency"
 } from 'lucide-react';
 import { authClient } from '@/lib/auth';
 import { useToast } from '@/components/ui/use-toast';
@@ -69,13 +70,18 @@ export default function CitizenSidebar() {
   ];
 
   const quickAccessItems = [
-    { icon: FileText, label: 'Citizen Guide', path: '/dashboard/citizen/citizen-guide' },
-    { icon: GraduationCap, label: 'Students', path: '/dashboard/citizen/students' },
-    { icon: Rocket, label: 'Startup', path: '/dashboard/citizen/startup' },
-    { icon: Building2, label: 'Business', path: '/dashboard/citizen/business' },
-    { icon: MapPin, label: 'City Map', path: '/dashboard/citizen/city-map' },
-    { icon: Bell, label: 'Alerts', path: '/dashboard/citizen/alerts' },
-  ];
+  { icon: FileText, label: 'Citizen Guide', path: '/dashboard/citizen/citizen-guide' },
+  { icon: GraduationCap, label: 'Students', path: '/dashboard/citizen/students' },
+  { icon: Rocket, label: 'Startup', path: '/dashboard/citizen/startup' },
+  { icon: Building2, label: 'Business', path: '/dashboard/citizen/business' },
+  { icon: MapPin, label: 'City Map', path: '/dashboard/citizen/city-map' },
+  { icon: Bell, label: 'Alerts', path: '/dashboard/citizen/alerts' },
+  { icon: File, label: 'Certificate of Indigency', path: '/dashboard/citizen/services/certificate-of-indigency' },
+  { icon: File, label: 'Residency Certificate', path: '/dashboard/citizen/services/residency-certificate' }, // NEW ITEM
+    { icon: File, label: 'Good Moral', path: '/dashboard/citizen/services/good-moral' }, // NEW ITEM
+        { icon: File, label: 'Barangay Blotter', path: '/dashboard/citizen/services/barangay-blotter' }, // NEW ITEM
+];
+
 
   const isActive = (path: string) => pathname === path;
 
@@ -88,7 +94,7 @@ export default function CitizenSidebar() {
             <span className="text-2xl font-bold text-orange-600">CC</span>
           </div>
           <div>
-            <h1 className="font-bold text-lg">Calapan City</h1>
+            <h1 className="font-bold text-lg">Pamploma Tres City</h1>
             <p className="text-xs text-emerald-100">Connect</p>
           </div>
         </div>

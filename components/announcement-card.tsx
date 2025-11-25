@@ -31,9 +31,9 @@ const announcements = [
   {
     id: 3,
     title: "Community Event",
-    excerpt: "Join us for the Annual Calapan City Festival this weekend!",
+    excerpt: "Join us for the Annual Pamploma Tres City Festival this weekend!",
     content:
-      "Join us for the Annual Calapan City Festival this weekend! Enjoy food, music, and community activities for the whole family.",
+      "Join us for the Annual Pamploma Tres City Festival this weekend! Enjoy food, music, and community activities for the whole family.",
     category: "Event",
     date: "Nov 11, 2024",
     featured: false,
@@ -93,7 +93,7 @@ export default function AnnouncementsPage() {
             transition={{ delay: 0.1, duration: 0.6 }}
             className="text-xl text-white/90 max-w-2xl"
           >
-            Stay informed with the most recent updates and important notices from Calapan City Government.
+            Stay informed with the most recent updates and important notices from Pamploma Tres City Government.
           </motion.p>
         </div>
       </section>

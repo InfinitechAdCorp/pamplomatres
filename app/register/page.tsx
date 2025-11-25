@@ -203,7 +203,7 @@ export default function RegisterPage() {
               <span className="text-2xl font-bold text-orange-600">C</span>
             </div>
             <h1 className="text-4xl font-bold gradient-text mb-2">Create Account</h1>
-            <p className="text-gray-600 text-lg">Join Calapan City System as a citizen</p>
+            <p className="text-gray-600 text-lg">Join Pamploma Tres City System as a citizen</p>
           </motion.div>
 
           {error && (
@@ -310,7 +310,7 @@ export default function RegisterPage() {
                   value={formData.address}
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-lg border border-orange-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
-                  placeholder="123 Main Street, Barangay 1, Calapan"
+                  placeholder="123 Main Street, Barangay 1, Pamploma Tres"
                   required
                 />
               </motion.div>

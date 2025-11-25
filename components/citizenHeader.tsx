@@ -31,7 +31,7 @@ export default function CitizenHeader() {
               <span className="text-lg font-bold text-white">CC</span>
             </div>
             <div>
-              <h1 className="font-bold text-sm">Calapan City</h1>
+              <h1 className="font-bold text-sm">Pamploma Tres City</h1>
               <p className="text-xs text-gray-500">Connect</p>
             </div>
           </div>

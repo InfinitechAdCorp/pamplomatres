@@ -12,37 +12,39 @@ const geist = Geist({ subsets: ["latin"] })
 const geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lgu-of-calapan.vercel.app/"),
+  metadataBase: new URL("https://pamplonatres-laspinas.vercel.app/"),
   
   title: {
-    default: "Calapan City System | Smart City Services & Community Portal",
-    template: "%s | Calapan City System"
+    default: "Barangay Pamplona Tres | Las Piñas City Official Portal",
+    template: "%s | Barangay Pamplona Tres"
   },
   
-  description: "Official Calapan City digital platform providing seamless access to government services, community updates, emergency alerts, and local resources. Your complete gateway to smart city living in Oriental Mindoro.",
+  description: "Official digital platform of Barangay Pamplona Tres, Las Piñas City. Access barangay services, community updates, announcements, and connect with your local government. Serving 18,500+ residents with excellence.",
   
   keywords: [
-    "Calapan City",
-    "Oriental Mindoro",
-    "city services",
-    "government portal",
-    "smart city",
-    "community updates",
-    "local government",
-    "Philippine city services",
-    "Calapan government",
-    "city hall services",
-    "emergency alerts",
+    "Barangay Pamplona Tres",
+    "Pamplona Tres",
+    "Las Piñas City",
+    "Metro Manila barangay",
+    "barangay services",
+    "barangay clearance",
+    "Las Piñas government",
+    "community services",
+    "barangay announcements",
+    "local government unit",
+    "LGU Philippines",
+    "Pamplona Tres Las Piñas",
+    "barangay hall",
     "community portal",
-    "digital government",
-    "e-services Philippines"
+    "Philippine barangay",
+    "NCR barangay services"
   ],
   
-  authors: [{ name: "Calapan City Government" }],
-  creator: "Calapan City Government",
-  publisher: "Calapan City Government",
+  authors: [{ name: "Barangay Pamplona Tres" }],
+  creator: "Barangay Pamplona Tres",
+  publisher: "Barangay Pamplona Tres, Las Piñas City",
   generator: "Next.js",
-  applicationName: "Calapan City System",
+  applicationName: "Barangay Pamplona Tres Portal",
   referrer: "origin-when-cross-origin",
   manifest: "/manifest.json",
   
@@ -50,16 +52,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PH",
-    url: "https://lgu-of-calapan.vercel.app/",
-    title: "Calapan City System | Smart City Services & Community Portal",
-    description: "Official Calapan City digital platform providing seamless access to government services, community updates, emergency alerts, and local resources.",
-    siteName: "Calapan City System",
+    url: "https://pamplonatres-laspinas.vercel.app/",
+    title: "Barangay Pamplona Tres | Las Piñas City Official Portal",
+    description: "Official digital platform of Barangay Pamplona Tres, Las Piñas City. Access barangay services, community updates, and connect with your local government.",
+    siteName: "Barangay Pamplona Tres",
     images: [
       {
-        url: "https://lgu-of-calapan.vercel.app/og-image.png",
+        url: "https://pamplonatres-laspinas.vercel.app/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Calapan City System - Smart City Services",
+        alt: "Barangay Pamplona Tres - Las Piñas City Official Portal",
       },
     ],
     countryName: "Philippines",
@@ -68,17 +70,17 @@ export const metadata: Metadata = {
   // Twitter Card metadata
   twitter: {
     card: "summary_large_image",
-    title: "Calapan City System | Smart City Services & Community Portal",
-    description: "Official Calapan City digital platform providing seamless access to government services, community updates, and local resources.",
-    images: ["https://lgu-of-calapan.vercel.app/twitter-image.png"],
-    creator: "@CalapanCity",
+    title: "Barangay Pamplona Tres | Las Piñas City Official Portal",
+    description: "Official digital platform of Barangay Pamplona Tres, Las Piñas City. Access barangay services, community updates, and local government resources.",
+    images: ["https://pamplonatres-laspinas.vercel.app/twitter-image.png"],
+    creator: "@PamplonaTresLP",
   },
 
   // Apple Web App
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Calapan City",
+    title: "Brgy Pamplona Tres",
     startupImage: [
       {
         url: "/apple-splash-2048-2732.png",
@@ -141,10 +143,10 @@ export const metadata: Metadata = {
   },
   
   alternates: {
-    canonical: "https://lgu-of-calapan.vercel.app/",
+    canonical: "https://pamplonatres-laspinas.vercel.app/",
     languages: {
-      "en-PH": "https://lgu-of-calapan.vercel.app/",
-      "fil-PH": "https://lgu-of-calapan.vercel.app//fil",
+      "en-PH": "https://pamplonatres-laspinas.vercel.app/",
+      "fil-PH": "https://pamplonatres-laspinas.vercel.app/fil",
     },
   },
   
@@ -161,7 +163,7 @@ export const metadata: Metadata = {
 export const viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ea580c" },
-    { media: "(prefers-color-scheme: dark)", color: "#c2410c" },
+    { media: "(prefers-color-scheme: dark)", color: "#dc2626" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -179,31 +181,38 @@ export default function RootLayout({
   const governmentSchema = {
     "@context": "https://schema.org",
     "@type": "GovernmentOrganization",
-    "@id": "hhttps://lgu-of-calapan.vercel.app/#organization",
-    "name": "Calapan City Government",
-    "url": "hhttps://lgu-of-calapan.vercel.app/",
-    "logo": "https://lgu-of-calapan.vercel.app/icon512_rounded.png",
-    "description": "Official digital platform of Calapan City Government providing seamless access to city services and community updates",
+    "@id": "https://pamplonatres-laspinas.vercel.app/#organization",
+    "name": "Barangay Pamplona Tres",
+    "alternateName": "Brgy. Pamplona Tres",
+    "url": "https://pamplonatres-laspinas.vercel.app/",
+    "logo": "https://pamplonatres-laspinas.vercel.app/icon512_rounded.png",
+    "description": "Official barangay government of Pamplona Tres, Las Piñas City, Metro Manila. Serving 18,500+ residents with quality community services and transparent governance.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Calapan City Hall",
-      "addressLocality": "Calapan City",
-      "addressRegion": "Oriental Mindoro",
-      "postalCode": "5200",
+      "streetAddress": "Barangay Pamplona Tres Hall",
+      "addressLocality": "Las Piñas City",
+      "addressRegion": "Metro Manila",
+      "postalCode": "1747",
       "addressCountry": "PH"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "13.4119",
-      "longitude": "121.1803"
+      "latitude": "14.4611",
+      "longitude": "120.9845"
     },
+    "telephone": "+63-2-XXXX-XXXX",
     "areaServed": {
-      "@type": "City",
-      "name": "Calapan City"
+      "@type": "Place",
+      "name": "Pamplona Tres, Las Piñas City"
+    },
+    "parentOrganization": {
+      "@type": "GovernmentOrganization",
+      "name": "City Government of Las Piñas",
+      "url": "https://laspinascity.gov.ph"
     },
     "sameAs": [
-      "https://www.facebook.com/CalapanCity",
-      "https://twitter.com/CalapanCity"
+      "https://www.facebook.com/BrgyPamplonaTres",
+      "https://twitter.com/PamplonaTresLP"
     ]
   }
 
@@ -211,44 +220,87 @@ export default function RootLayout({
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "hhttps://lgu-of-calapan.vercel.app/#localbusiness",
-    "name": "Calapan City Government",
-    "image": "https://lgu-of-calapan.vercel.app/og-image.png",
+    "@id": "https://pamplonatres-laspinas.vercel.app/#localbusiness",
+    "name": "Barangay Pamplona Tres Hall",
+    "image": "https://pamplonatres-laspinas.vercel.app/og-image.png",
+    "priceRange": "Free",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Calapan City Hall",
-      "addressLocality": "Calapan City",
-      "addressRegion": "Oriental Mindoro",
-      "postalCode": "5200",
+      "streetAddress": "Pamplona Tres",
+      "addressLocality": "Las Piñas City",
+      "addressRegion": "Metro Manila",
+      "postalCode": "1747",
       "addressCountry": "Philippines"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "13.4119",
-      "longitude": "121.1803"
+      "latitude": "14.4611",
+      "longitude": "120.9845"
     },
-    "url": "https://lgu-of-calapan.vercel.app/"
+    "url": "https://pamplonatres-laspinas.vercel.app/",
+    "telephone": "+63-2-XXXX-XXXX",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
   }
 
   // WebSite Schema
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://lgu-of-calapan.vercel.app/#website",
-    "url": "https://lgu-of-calapan.vercel.app/",
-    "name": "Calapan City System",
-    "description": "Smart City Services & Community Portal",
+    "@id": "https://pamplonatres-laspinas.vercel.app/#website",
+    "url": "https://pamplonatres-laspinas.vercel.app/",
+    "name": "Barangay Pamplona Tres Portal",
+    "description": "Official Portal of Barangay Pamplona Tres, Las Piñas City",
+    "inLanguage": "en-PH",
     "publisher": {
-      "@id": "https://lgu-of-calapan.vercel.app/#organization"
+      "@id": "https://pamplonatres-laspinas.vercel.app/#organization"
     },
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "https://lgu-of-calapan.vercel.app/search?q={search_term_string}"
+        "urlTemplate": "https://pamplonatres-laspinas.vercel.app/search?q={search_term_string}"
       },
       "query-input": "required name=search_term_string"
     }
+  }
+
+  // BreadcrumbList Schema
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Metro Manila",
+        "item": "https://en.wikipedia.org/wiki/Metro_Manila"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Las Piñas City",
+        "item": "https://laspinascity.gov.ph"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Barangay Pamplona Tres",
+        "item": "https://pamplonatres-laspinas.vercel.app/"
+      }
+    ]
   }
 
   return (
@@ -271,29 +323,35 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
+
+        {/* Breadcrumb Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
         
         {/* Open Graph Image Tags */}
-        <meta property="og:image" content="https://lgu-of-calapan.vercel.app/g-image.png" />
-        <meta property="og:image:secure_url" content="https://lgu-of-calapan.vercel.app/og-image.png" />
+        <meta property="og:image" content="https://pamplonatres-laspinas.vercel.app/og-image.png" />
+        <meta property="og:image:secure_url" content="https://pamplonatres-laspinas.vercel.app/og-image.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Calapan City System - Smart City Services" />
+        <meta property="og:image:alt" content="Barangay Pamplona Tres - Las Piñas City" />
         
         {/* Twitter Card Image */}
-        <meta name="twitter:image" content="https://lgu-of-calapan.vercel.app/twitter-image.png" />
-        <meta name="twitter:image:alt" content="Calapan City System" />
+        <meta name="twitter:image" content="https://pamplonatres-laspinas.vercel.app/twitter-image.png" />
+        <meta name="twitter:image:alt" content="Barangay Pamplona Tres Portal" />
         
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         
-        {/* Geographic meta tags */}
-        <meta name="geo.region" content="PH-MDR" />
-        <meta name="geo.placename" content="Calapan City" />
-        <meta name="geo.position" content="13.4119;121.1803" />
-        <meta name="ICBM" content="13.4119, 121.1803" />
+        {/* Geographic meta tags - Las Piñas City coordinates */}
+        <meta name="geo.region" content="PH-NCR" />
+        <meta name="geo.placename" content="Barangay Pamplona Tres, Las Piñas City" />
+        <meta name="geo.position" content="14.4611;120.9845" />
+        <meta name="ICBM" content="14.4611, 120.9845" />
         
         {/* Additional meta tags */}
         <meta name="format-detection" content="telephone=yes" />
@@ -306,18 +364,19 @@ export default function RootLayout({
         <meta name="MobileOptimized" content="320" />
         
         {/* Business-specific meta */}
-        <meta property="place:location:latitude" content="13.4119" />
-        <meta property="place:location:longitude" content="121.1803" />
+        <meta property="place:location:latitude" content="14.4611" />
+        <meta property="place:location:longitude" content="120.9845" />
+        <meta name="coverage" content="Barangay Pamplona Tres, Las Piñas City, Metro Manila, Philippines" />
         
         {/* Canonical URL */}
-        <link rel="canonical" href="hhttps://lgu-of-calapan.vercel.app/" />
+        <link rel="canonical" href="https://pamplonatres-laspinas.vercel.app/" />
         
         {/* Alternative languages */}
-        <link rel="alternate" hrefLang="en-ph" href="hhttps://lgu-of-calapan.vercel.app/" />
-        <link rel="alternate" hrefLang="fil-ph" href="hhttps://lgu-of-calapan.vercel.app/fil" />
-        <link rel="alternate" hrefLang="x-default" href="https://lgu-of-calapan.vercel.app" />
+        <link rel="alternate" hrefLang="en-ph" href="https://pamplonatres-laspinas.vercel.app/" />
+        <link rel="alternate" hrefLang="fil-ph" href="https://pamplonatres-laspinas.vercel.app/fil" />
+        <link rel="alternate" hrefLang="x-default" href="https://pamplonatres-laspinas.vercel.app/" />
       </head>
-      <body className={`${geist.className} antialiased bg-gradient-to-br from-emerald-50 via-orange-50 to-emerald-50`}>
+      <body className={`${geist.className} antialiased bg-gradient-to-br from-red-50 via-orange-50 to-green-50`}>
         <ServiceWorkerProvider />
         {children}
         <Toaster />

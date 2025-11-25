@@ -17,31 +17,31 @@ export default function FloatingSocialMedia() {
     {
       name: 'Facebook',
       icon: Facebook,
-      url: 'https://www.facebook.com/Calapan2031/',
+      url: 'https://www.facebook.com/ilovepamplonatres/',
       color: 'bg-blue-600 hover:bg-blue-700'
     },
     {
       name: 'WhatsApp',
       icon: MessageCircle,
-      url: 'https://wa.me/639123456789', // Replace with actual WhatsApp number
+      url: 'https://wa.me/9543095528', // Replace with actual WhatsApp number
       color: 'bg-green-500 hover:bg-green-600'
     },
     {
       name: 'Telegram',
       icon: Send,
-      url: 'https://t.me/calapancity', // Replace with actual Telegram
+      url: 'https://t.me/PamplomaTrescity', 
       color: 'bg-sky-500 hover:bg-sky-600'
     },
     {
       name: 'Email',
       icon: Mail,
-      url: 'mailto:info@calapancity.gov.ph',
+      url: 'mailto:barangay.pamplonatres.lpc@gmail.com',
       color: 'bg-red-500 hover:bg-red-600'
     },
     {
       name: 'Phone',
       icon: Phone,
-      url: 'tel:+639123456789', // Replace with actual phone number
+      url: 'tel:(02) 8872-9664', 
       color: 'bg-blue-500 hover:bg-blue-600'
     }
   ]

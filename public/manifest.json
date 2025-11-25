@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Calapan City Connect",
-  "short_name": "Calapan",
-  "description": "Your gateway to seamless city services and community updates",
+  "name": "Pamploma Tres Community Connect",
+  "short_name": "PT Community",
+  "description": "Your hub for community services, updates, and convenient local transactions.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -55,7 +55,7 @@
     {
       "name": "City Services",
       "short_name": "Services",
-      "description": "Access city government services",
+      "description": "Access community services easily",
       "url": "/services",
       "icons": [
         {
@@ -68,7 +68,7 @@
     {
       "name": "News & Updates",
       "short_name": "News",
-      "description": "Latest city news and announcements",
+      "description": "Latest community news and announcements",
       "url": "/news",
       "icons": [
         {

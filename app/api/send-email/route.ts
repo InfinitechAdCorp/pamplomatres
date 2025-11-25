@@ -142,7 +142,6 @@ const emailTemplates = {
             <span class="badge">${data.category.toUpperCase()}</span>
             <h2 style="color: #111827; margin: 10px 0;">${data.title}</h2>
             <p style="color: #6b7280; font-size: 14px;">📅 ${data.published_at}</p>
-            ${data.imageUrl ? `<img src="${data.imageUrl}" alt="${data.title}" class="news-image" />` : ''}
             <div class="news-content">
               <p style="white-space: pre-wrap;">${data.content}</p>
             </div>

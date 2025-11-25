@@ -16,11 +16,11 @@ export default function CitizenGuidePage() {
       items: [
         {
           title: "How to Register",
-          content: "Learn how to register as a citizen of Calapan City and access all services.",
+          content: "Learn how to register as a citizen of Pamploma Tres City and access all services.",
           fullContent: (
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
-                To register as a citizen of Calapan City and access all online services, follow these simple steps:
+                To register as a citizen of Pamploma Tres City and access all online services, follow these simple steps:
               </p>
               <div className="space-y-3">
                 <div>
@@ -66,11 +66,11 @@ export default function CitizenGuidePage() {
       items: [
         {
           title: "Business Permit Application",
-          content: "Step-by-step guide to apply for a business permit in Calapan City.",
+          content: "Step-by-step guide to apply for a business permit in Pamploma Tres City.",
           fullContent: (
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
-                Applying for a business permit in Calapan City is now easier with our online application system.
+                Applying for a business permit in Pamploma Tres City is now easier with our online application system.
               </p>
               <div className="space-y-3">
                 <div>
@@ -116,7 +116,7 @@ export default function CitizenGuidePage() {
           fullContent: (
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
-                A building permit is required for any construction, renovation, or structural modification in Calapan
+                A building permit is required for any construction, renovation, or structural modification in Pamploma Tres
                 City.
               </p>
               <div className="space-y-3">
@@ -189,7 +189,7 @@ export default function CitizenGuidePage() {
                     <li>Valid government-issued ID</li>
                     <li>Proof of income (for employed individuals)</li>
                     <li>Proof of business registration (for business owners)</li>
-                    <li>Proof of residency in Calapan City</li>
+                    <li>Proof of residency in Pamploma Tres City</li>
                   </ul>
                 </div>
                 <div>
@@ -238,17 +238,17 @@ export default function CitizenGuidePage() {
                   <p className="text-sm text-red-700 mt-1">For all types of emergencies</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Calapan City Police Station</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">Pamploma Tres City Police Station</h4>
                   <p className="text-lg font-semibold text-gray-700">(043) 288-2222</p>
                   <p className="text-sm text-gray-600">Available 24/7</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Calapan Fire Station</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">Pamploma Tres Fire Station</h4>
                   <p className="text-lg font-semibold text-gray-700">(043) 288-3333</p>
                   <p className="text-sm text-gray-600">Fire emergencies and rescue operations</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Calapan City Hospital</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">Pamploma Tres City Hospital</h4>
                   <p className="text-lg font-semibold text-gray-700">(043) 288-4444</p>
                   <p className="text-sm text-gray-600">Medical emergencies and ambulance services</p>
                 </div>
@@ -258,7 +258,7 @@ export default function CitizenGuidePage() {
                   <p className="text-sm text-gray-600">Natural disasters and evacuation assistance</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Red Cross Calapan</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">Red Cross Pamploma Tres</h4>
                   <p className="text-lg font-semibold text-gray-700">(043) 288-6666</p>
                   <p className="text-sm text-gray-600">Emergency medical services and blood bank</p>
                 </div>
@@ -277,7 +277,7 @@ export default function CitizenGuidePage() {
           fullContent: (
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
-                Calapan City is prone to typhoons, floods, and earthquakes. Being prepared can save lives.
+                Pamploma Tres City is prone to typhoons, floods, and earthquakes. Being prepared can save lives.
               </p>
               <div className="space-y-3">
                 <div>
@@ -325,10 +325,10 @@ export default function CitizenGuidePage() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Evacuation Centers in Calapan</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2">Evacuation Centers in Pamploma Tres</h4>
                   <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-                    <li>Calapan City Sports Complex</li>
-                    <li>Calapan National High School</li>
+                    <li>Pamploma Tres City Sports Complex</li>
+                    <li>Pamploma Tres National High School</li>
                     <li>Various Barangay Halls (check with your barangay)</li>
                   </ul>
                 </div>
@@ -365,7 +365,7 @@ export default function CitizenGuidePage() {
       <main className="flex-1 px-4 py-6 pb-24 overflow-y-auto">
         <Card className="mb-6 border-orange-200 bg-orange-50">
           <CardContent className="p-4">
-            <h2 className="font-semibold text-gray-900 mb-2">Welcome to Calapan City!</h2>
+            <h2 className="font-semibold text-gray-900 mb-2">Welcome to Pamploma Tres City!</h2>
             <p className="text-sm text-gray-700">
               This guide will help you navigate city services, understand procedures, and access important information.
             </p>

@@ -9,7 +9,7 @@ export async function GET() {
   id: "1",
   name: "Oriental Mindoro Provincial Hospital",
   category: "hospital",
-  address: "New Calapan Municipal Rd, Calapan City, Oriental Mindoro, Philippines",
+  address: "New Pamploma Tres Municipal Rd, Pamploma Tres City, Oriental Mindoro, Philippines",
   phone: "(043) 288-5130",
   lat: 13.4080,       // estimated, see note below
   lng: 121.1750,      // estimated
@@ -20,9 +20,9 @@ export async function GET() {
 
    {
   id: "2",
-  name: "Calapan City Police Station",
+  name: "Pamploma Tres City Police Station",
   category: "police",
-  address: "Gov. Infantado St., Brgy. Guinobatan, Calapan City, Oriental Mindoro",
+  address: "Gov. Infantado St., Brgy. Guinobatan, Pamploma Tres City, Oriental Mindoro",
   phone: "(043) 288 2117",
   lat: 13.412269,
   lng: 121.181964,
@@ -32,9 +32,9 @@ export async function GET() {
 },
       {
   id: "3",
-  name: "Calapan City Fire Station",
+  name: "Pamploma Tres City Fire Station",
   category: "fire",
-  address: "Gov. Infantado St., Brgy. Guinobatan, Calapan City, Oriental Mindoro",
+  address: "Gov. Infantado St., Brgy. Guinobatan, Pamploma Tres City, Oriental Mindoro",
   phone: "(043) 288 5617",
   lat: 13.412778,
   lng: 121.181722,
@@ -44,9 +44,9 @@ export async function GET() {
 },
 {
   id: "4",
-  name: "Calapan City Hall",
+  name: "Pamploma Tres City Hall",
   category: "government",
-  address: "95HM+J5V, Calapan City, 5200 Oriental Mindoro",
+  address: "95HM+J5V, Pamploma Tres City, 5200 Oriental Mindoro",
   phone: "(043) 288 2496",
   lat: 13.411936,
   lng: 121.182499,
@@ -56,9 +56,9 @@ export async function GET() {
 },
       {
   id: "6",
-  name: "Calapan City Public Market",
+  name: "Pamploma Tres City Public Market",
   category: "landmark",
-  address: "JP Rizal St., Brgy. Ilaya, Calapan City, Oriental Mindoro",
+  address: "JP Rizal St., Brgy. Ilaya, Pamploma Tres City, Oriental Mindoro",
   lat: 13.411205,
   lng: 121.178817,
   icon: "landmark",

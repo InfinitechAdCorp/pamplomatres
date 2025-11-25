@@ -148,7 +148,7 @@ export default function NewsPage() {
               </Link>
               <div>
                 <h1 className="text-xl sm:text-2xl font-bold">City News</h1>
-                <p className="text-white/90 text-xs sm:text-sm mt-0.5">Latest updates from Calapan City</p>
+                <p className="text-white/90 text-xs sm:text-sm mt-0.5">Latest updates from Pamploma Tres City</p>
               </div>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-sm">

@@ -9,7 +9,7 @@ export async function GET() {
         id: "1",
         title: "Typhoon Warning",
         message:
-          "Tropical Storm approaching Calapan City. Residents are advised to prepare emergency kits and stay updated.",
+          "Tropical Storm approaching Pamploma Tres. Residents are advised to prepare emergency kits and stay updated.",
         type: "emergency",
         category: "Weather",
         timestamp: "2 hours ago",
